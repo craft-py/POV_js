@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POV JS — Data Structures</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="basics.html">Basics</a>
+        <a href="functions.html">Functions</a>
+        <a href="data_structures.html" class="active">Data</a>
+        <a href="file_io.html">Storage</a>
+        <a href="classes.html">Classes</a>
+        <a href="dom.html">DOM</a>
+        <a href="projects.html">Projects</a>
+    </nav>
+
+    <main>
+        <h1>📦 Data Structures</h1>
+        <p class="subtitle">Arrays and objects</p>
+
+        <div class="card">
+            <h2>Arrays</h2>
+            <pre><code>let fruits = ["apple", "banana", "cherry"];
+fruits.push("orange");
+console.log(fruits[0]);   // "apple"
+console.log(fruits.length); // 4</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Objects</h2>
+            <pre><code>let person = {
+    name: "Alice",
+    age: 30,
+    city: "Paris"
+};
+console.log(person.name); // "Alice"
+person.age = 31;</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Try it: Shopping List</h2>
+            <p>Add an item, then show all items.</p>
+            <input type="text" id="itemInput" placeholder="Item name" />
+            <button id="addItemBtn">Add</button>
+            <button id="showListBtn">Show list</button>
+            <p id="listOutput" class="output"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>POV JavaScript, simple &amp; clean</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

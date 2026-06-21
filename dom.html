@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POV JS — Document Object</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ===== Navigation ===== -->
+    <!-- Add this link to all other pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="basics.html">Basics</a>
+        <a href="functions.html">Functions</a>
+        <a href="data_structures.html">Data</a>
+        <a href="file_io.html">Storage</a>
+        <a href="classes.html">Classes</a>
+        <a href="dom.html" class="active">DOM</a>
+        <a href="projects.html">Projects</a>        
+    </nav>
+
+    <main>
+        <h1>📄 Document Object – Complete Examples</h1>
+        <p class="subtitle">15 complete examples covering the most useful <code>document</code> methods</p>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 1: getElementById()                                            -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>1. <code>document.getElementById()</code></h2>
+            <span class="example-meta">🔍 Finds ONE element by its <code>id</code></span>
+            <p><strong>Use case:</strong> When you know the exact <code>id</code> of an element and need to access it directly.</p>
+            <p id="target1">🎯 This paragraph has <code>id="target1"</code>.</p>
+            <button id="btnGetId">Get text via ID</button>
+            <div id="output1" class="output">Click the button to see the text.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get element by ID
+const el = document.getElementById('target1');
+console.log(el.textContent);</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 2: querySelector()                                             -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>2. <code>document.querySelector()</code></h2>
+            <span class="example-meta">🔎 Finds the FIRST element matching a CSS selector</span>
+            <p><strong>Use case:</strong> When you need to select elements using CSS selectors (classes, attributes, etc.) and only need the first match.</p>
+            <div class="demo-box" data-category="example">Box 1 (data-category="example")</div>
+            <div class="demo-box" data-category="example">Box 2 (data-category="example")</div>
+            <button id="btnQueryFirst">Find first .demo-box</button>
+            <div id="output2" class="output">Click the button to see the result.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get first element with class "demo-box"
+const first = document.querySelector('.demo-box');
+console.log(first.textContent);</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 3: querySelectorAll()                                          -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>3. <code>document.querySelectorAll()</code></h2>
+            <span class="example-meta">🔎 Finds ALL elements matching a CSS selector (returns a NodeList)</span>
+            <p><strong>Use case:</strong> When you need to iterate over multiple elements (e.g., all items in a list, all buttons with a certain class).</p>
+            <div class="demo-box" data-category="example">Box 1 (data-category="example")</div>
+            <div class="demo-box" data-category="example">Box 2 (data-category="example")</div>
+            <div class="demo-box" data-category="other">Box 3 (data-category="other")</div>
+            <button id="btnQueryAll">Find ALL .demo-box</button>
+            <div id="output3" class="output">Click the button to see the result.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get all elements with class "demo-box"
+const all = document.querySelectorAll('.demo-box');
+all.forEach(el => console.log(el.textContent));</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 4: getElementsByClassName()                                    -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>4. <code>document.getElementsByClassName()</code></h2>
+            <span class="example-meta">📚 Finds ALL elements with a specific class (returns an HTMLCollection)</span>
+            <p><strong>Use case:</strong> When you need to work with all elements sharing the same class (older method, still widely used).</p>
+            <p class="highlight-text">Text with class "highlight-text" (1)</p>
+            <p class="highlight-text">Text with class "highlight-text" (2)</p>
+            <p>Normal text without the class</p>
+            <button id="btnGetClass">Get all .highlight-text</button>
+            <div id="output4" class="output">Click the button to see the result.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get all elements with class "highlight-text"
+const elements = document.getElementsByClassName('highlight-text');
+console.log('Found ' + elements.length + ' elements');</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 5: getElementsByTagName()                                     -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>5. <code>document.getElementsByTagName()</code></h2>
+            <span class="example-meta">🏷️ Finds ALL elements with a specific HTML tag (returns an HTMLCollection)</span>
+            <p><strong>Use case:</strong> When you need to get all elements of a certain type (e.g., all <code>&lt;li&gt;</code> tags, all <code>&lt;button&gt;</code> tags).</p>
+            <ul id="tagDemoList">
+                <li>List item 1</li>
+                <li>List item 2</li>
+                <li>List item 3</li>
+            </ul>
+            <button id="btnGetTag">Get all &lt;li&gt; tags</button>
+            <div id="output5" class="output">Click the button to see the result.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get all &lt;li&gt; elements
+const items = document.getElementsByTagName('li');
+console.log('Found ' + items.length + ' list items');</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 6: createElement() + appendChild()                            -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>6. <code>document.createElement()</code> + <code>appendChild()</code></h2>
+            <span class="example-meta">🛠️ Create new elements and add them to the page</span>
+            <p><strong>Use case:</strong> When you need to dynamically build UI from data (e.g., rendering a to-do list, product cards from an API).</p>
+            <button id="btnAddItem">➕ Add list item</button>
+            <ul id="dynamicList" class="demo-list" style="margin-top:0.5rem;">
+                <li>Item 1 (static)</li>
+                <li>Item 2 (static)</li>
+            </ul>
+            <div id="output6" class="output">Items added will appear above.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Create a new &lt;li&gt; and add it to the list
+const li = document.createElement('li');
+li.textContent = 'New item';
+document.getElementById('dynamicList').appendChild(li);</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 7: textContent vs innerHTML                                   -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>7. <code>textContent</code> vs <code>innerHTML</code></h2>
+            <span class="example-meta">✏️ Two ways to change content inside an element</span>
+            <p><strong>Use case:</strong> Use <code>textContent</code> for plain text (safer), and <code>innerHTML</code> when you need to render HTML tags.</p>
+            <div id="demoText" style="padding:0.5rem; background:#f9fafb; border-radius:6px;">
+                <span style="color: #e94560;">This is original content.</span>
+            </div>
+            <button id="btnSetText">Set plain text</button>
+            <button id="btnSetHTML">Set with HTML</button>
+            <button id="btnReset">Reset</button>
+            <div id="output7" class="output">Click a button to change the content above.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// textContent escapes HTML tags
+element.textContent = '&lt;strong&gt;Bold&lt;/strong&gt;'; // shows as plain text
+
+// innerHTML renders HTML tags
+element.innerHTML = '&lt;strong&gt;Bold&lt;/strong&gt;'; // shows as bold text</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 8: addEventListener()                                         -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>8. <code>addEventListener()</code></h2>
+            <span class="example-meta">📡 Attach events to elements</span>
+            <p><strong>Use case:</strong> Make your page interactive — respond to clicks, typing, hovering, scrolling, etc.</p>
+            <input type="text" id="eventInput" placeholder="Type something..." style="width:60%;" />
+            <button id="btnClickMe">Click me</button>
+            <div id="eventDemoBox" class="demo-box">Hover over me</div>
+            <div id="output8" class="output">Events will show here.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Listen for events
+button.addEventListener('click', () => { /* do something */ });
+input.addEventListener('keyup', () => { /* do something */ });
+box.addEventListener('mouseenter', () => { /* do something */ });</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 9: classList.add(), .remove(), .toggle()                       -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>9. <code>classList</code> — add, remove, toggle</h2>
+            <span class="example-meta">🎨 Manage CSS classes easily</span>
+            <p><strong>Use case:</strong> Toggle dark mode, highlight active menu items, show/hide elements, animate things.</p>
+            <div id="classBox" class="demo-box">This box can change its style</div>
+            <button id="btnAddClass">Add .active</button>
+            <button id="btnRemoveClass">Remove .active</button>
+            <button id="btnToggleClass">Toggle .active</button>
+            <div id="output9" class="output">Click to modify classes on the box above.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Add, remove, or toggle classes
+element.classList.add('active');
+element.classList.remove('active');
+element.classList.toggle('active');</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 10: style property                                             -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>10. <code>element.style</code></h2>
+            <span class="example-meta">🌈 Change inline CSS styles via JavaScript</span>
+            <p><strong>Use case:</strong> Change colors, sizes, visibility, position, or any CSS property dynamically.</p>
+            <div id="styleBox" class="demo-box">I can change colors!</div>
+            <button id="btnRed">Red</button>
+            <button id="btnBlue">Blue</button>
+            <button id="btnResetStyle">Reset</button>
+            <div id="output10" class="output">Style changes applied above.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Change CSS styles
+element.style.backgroundColor = '#fee2e2';
+element.style.borderColor = '#ef4444';
+element.style.color = '#991b1b';</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 11: document.title                                            -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>11. <code>document.title</code></h2>
+            <span class="example-meta">📌 Read or change the page title (shown in browser tab)</span>
+            <p><strong>Use case:</strong> Update the tab title to show notifications, current page name, or user activity.</p>
+            <button id="btnChangeTitle">Change page title</button>
+            <button id="btnResetTitle">Reset title</button>
+            <div id="output11" class="output">Try the buttons above.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get or set the page title
+console.log(document.title); // current title
+document.title = 'New Title!'; // change it</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 12: document.body                                             -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>12. <code>document.body</code></h2>
+            <span class="example-meta">🎨 Direct access to the &lt;body&gt; element</span>
+            <p><strong>Use case:</strong> Change background color, add/remove classes on the body, or modify the entire page structure.</p>
+            <button id="btnChangeBg">Change background color</button>
+            <button id="btnResetBg">Reset background</button>
+            <div id="output12" class="output">Try the buttons above.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Manipulate the &lt;body&gt; element
+document.body.style.backgroundColor = '#fef9e7';
+document.body.classList.add('dark-mode');</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 13: document.cookie                                           -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>13. <code>document.cookie</code></h2>
+            <span class="example-meta">🍪 Read and write cookies (data that persists across page reloads)</span>
+            <p><strong>Use case:</strong> Save user preferences, login sessions, or any small piece of data that should survive page refreshes.</p>
+            <button id="btnSetCookie">Set a test cookie</button>
+            <button id="btnGetCookie">Read the cookie</button>
+            <div id="output13" class="output">Cookie info will appear here.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Set a cookie
+document.cookie = 'username=Alice; expires=...; path=/';
+
+// Read all cookies as a string
+console.log(document.cookie); // "username=Alice; ..."</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 14: document.forms                                            -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>14. <code>document.forms</code></h2>
+            <span class="example-meta">📋 Get all &lt;form&gt; elements on the page</span>
+            <p><strong>Use case:</strong> Access forms and their inputs without using <code>getElementById</code> or <code>querySelector</code>.</p>
+            <form id="testForm" style="background:#f3f4f6; padding:0.8rem; border-radius:8px;">
+                <label>Name: <input type="text" name="username" placeholder="Enter name" /></label>
+                <button type="button" id="btnShowFormData">Show form data</button>
+            </form>
+            <div id="output14" class="output">Click the button to see form data.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Access forms by index or name
+const form = document.forms[0]; // first form
+const form = document.forms['testForm']; // by name/id
+const input = form.elements['username'];</code></pre>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- EXAMPLE 15: document.URL & document.domain                           -->
+        <!-- ====================================================================== -->
+        <div class="card">
+            <h2>15. <code>document.URL</code> &amp; <code>document.domain</code></h2>
+            <span class="example-meta">🔗 Read information about the current page URL</span>
+            <p><strong>Use case:</strong> Get the current page URL, domain, or path for analytics, redirects, or conditional logic.</p>
+            <button id="btnShowURL">Show current URL</button>
+            <button id="btnShowDomain">Show domain</button>
+            <div id="output15" class="output">Click a button to see information.</div>
+            <pre style="margin-top:0.5rem; font-size:0.8rem;"><code>// Get URL information
+console.log(document.URL);    // full URL
+console.log(document.domain); // domain only (e.g., "example.com")</code></pre>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>POV JavaScript</p>
+    </footer>
+
+    <!-- ===== JavaScript ===== -->
+    <script src="dom.js"></script>
+</body>
+</html>

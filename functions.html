@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POV JS — Functions</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="basics.html">Basics</a>
+        <a href="functions.html" class="active">Functions</a>
+        <a href="data_structures.html">Data</a>
+        <a href="file_io.html">Storage</a>
+        <a href="classes.html">Classes</a>
+        <a href="dom.html">DOM</a>
+        <a href="projects.html">Projects</a>
+    </nav>
+
+    <main>
+        <h1>⚙️ Functions</h1>
+        <p class="subtitle">Reusable blocks of code</p>
+
+        <div class="card">
+            <h2>Function Declaration</h2>
+            <pre><code>function greet(name) {
+    return "Hello, " + name + "!";
+}
+console.log(greet("Alice")); // Hello, Alice!</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Arrow Functions</h2>
+            <pre><code>const add = (a, b) => a + b;
+console.log(add(5, 3)); // 8</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Try it: Greet yourself</h2>
+            <p>Enter your name and click the button.</p>
+            <input type="text" id="nameInput" placeholder="Your name" />
+            <button id="greetFnBtn">Greet</button>
+            <p id="greetFnOutput" class="output"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>POV JavaScript, simple &amp; clean</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

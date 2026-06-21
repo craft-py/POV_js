@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POV JS — Classes</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="basics.html">Basics</a>
+        <a href="functions.html">Functions</a>
+        <a href="data_structures.html">Data</a>
+        <a href="file_io.html">Storage</a>
+        <a href="classes.html" class="active">Classes</a>
+        <a href="dom.html">DOM</a>
+        <a href="projects.html">Projects</a>
+    </nav>
+
+    <main>
+        <h1>🏗️ Classes &amp; OOP</h1>
+        <p class="subtitle">Blueprints for objects</p>
+
+        <div class="card">
+            <h2>Class Definition</h2>
+            <pre><code>class Dog {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    bark() {
+        return "Woof!";
+    }
+}
+let myDog = new Dog("Rex", 3);
+console.log(myDog.name);  // "Rex"
+console.log(myDog.bark()); // "Woof!"</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Try it: Create a Pet</h2>
+            <p>Give a name and age, then create a pet.</p>
+            <input type="text" id="petName" placeholder="Pet name" />
+            <input type="number" id="petAge" placeholder="Age" min="0" />
+            <button id="createPetBtn">Create Pet</button>
+            <p id="petOutput" class="output"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>POV JavaScript, simple &amp; clean</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

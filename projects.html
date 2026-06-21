@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POV JS — Projects</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="basics.html">Basics</a>
+        <a href="functions.html">Functions</a>
+        <a href="data_structures.html">Data</a>
+        <a href="file_io.html">Storage</a>
+        <a href="classes.html">Classes</a>
+        <a href="dom.html">DOM</a>
+        <a href="projects.html" class="active">Projects</a>
+    </nav>
+
+    <main>
+        <h1>🚀 JavaScript Projects</h1>
+        <p class="subtitle">Build something real</p>
+
+        <!-- Project 1: To‑Do List -->
+        <div class="card project-card">
+            <h2>✅ 1. To‑Do List</h2>
+            <p>Add tasks and mark them done.</p>
+            <input type="text" id="todoInput" placeholder="New task..." />
+            <button id="addTodoBtn">Add</button>
+            <ul id="todoList" class="todo-list"></ul>
+        </div>
+
+        <!-- Project 2: Calculator -->
+        <div class="card project-card">
+            <h2>🧮 2. Calculator</h2>
+            <p>Basic arithmetic.</p>
+            <input type="number" id="calcNum1" placeholder="First number" />
+            <input type="number" id="calcNum2" placeholder="Second number" />
+            <br />
+            <button data-op="add">+</button>
+            <button data-op="sub">−</button>
+            <button data-op="mul">×</button>
+            <button data-op="div">÷</button>
+            <p id="calcOutput" class="output"></p>
+        </div>
+
+        <!-- Project 3: Random Quote Generator -->
+        <div class="card project-card">
+            <h2>💬 3. Random Quote</h2>
+            <p>Click to get inspiration.</p>
+            <button id="quoteBtn">New Quote</button>
+            <p id="quoteOutput" class="output"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>POV JavaScript, simple &amp; clean</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

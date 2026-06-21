@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POV JS — Basics</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="basics.html" class="active">Basics</a>
+        <a href="functions.html">Functions</a>
+        <a href="data_structures.html">Data</a>
+        <a href="file_io.html">Storage</a>
+        <a href="classes.html">Classes</a>
+        <a href="dom.html">DOM</a>
+        <a href="projects.html">Projects</a>
+    </nav>
+
+    <main>
+        <h1>📘 JavaScript Basics</h1>
+        <p class="subtitle">Variables, types, conditions, and loops</p>
+
+        <div class="card">
+            <h2>Variables &amp; Types</h2>
+            <pre><code>let name = "Alice";      // string
+const age = 25;          // number (constant)
+let isStudent = true;    // boolean
+let score = null;        // null
+let city;                // undefined</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Conditionals (if/else)</h2>
+            <pre><code>let age = 18;
+if (age >= 18) {
+    console.log("You can vote!");
+} else {
+    console.log("Too young.");
+}</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Loops (for &amp; while)</h2>
+            <pre><code>// for loop
+for (let i = 0; i < 3; i++) {
+    console.log(i); // 0,1,2
+}
+
+// while loop
+let count = 0;
+while (count < 3) {
+    console.log(count);
+    count++;
+}</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>Try it: Age Check</h2>
+            <p>Enter your age and click the button.</p>
+            <input type="number" id="ageInput" placeholder="Your age" min="0" />
+            <button id="checkAgeBtn">Check</button>
+            <p id="ageOutput" class="output"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>POV JavaScript, simple &amp; clean</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
